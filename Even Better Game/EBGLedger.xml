@@ -1,0 +1,25 @@
+<Context Name="EBGLedger">
+ <Button ID="Open" Anchor="L,C" Offset="7,95" Size="46,46" ToolTip="Economic victory • Open trade ledger">
+  <Image Anchor="C,C" Size="44,44" Texture="EBGShip.dds"/>
+ </Button>
+ <Container ID="Panel" Anchor="C,C" Size="620,540" Hidden="1">
+  <Grid Anchor="C,C" Size="620,540" Style="WindowFrameHUD"/>
+
+  <Image Anchor="C,T" Offset="0,5" Size="608,342" Texture="EBGPort.dds"/>
+  <Image Anchor="C,T" Offset="0,308" Size="68,68" Texture="EBGShip.dds"/>
+  <Button ID="Snapshot" Anchor="L,T" Offset="18,18" Size="230,36" Hidden="1">
+   <Grid Style="WindowFrameHUD" Anchor="C,C" Size="230,36"/>
+   <Label ID="SyncText" Style="FontNormal16" Anchor="C,C" String="Request host snapshot"/>
+  </Button>
+  <Button ID="Auto" Anchor="R,T" Offset="18,18" Size="230,36" Hidden="1">
+   <Grid Style="WindowFrameHUD" Anchor="C,C" Size="230,36"/>
+   <Label ID="AutoText" Style="FontNormal16" Anchor="C,C" String="Auto recovery OFF"/>
+  </Button>  <Label ID="Title" Anchor="C,T" Offset="0,377" Style="FontFlair20" Color0="255,218,139,255" String="Economic Victory"/>
+  <Label ID="Summary" Anchor="C,T" Offset="0,411" Style="FontNormal16" Color0="255,255,255,255" WrapWidth="580" String="Waiting for the first turn"/>
+  <Button ID="Close" Anchor="C,B" Offset="0,10" Size="520,30">
+   <Label Anchor="C,C" Style="FontNormal14" String="Over half the gold  •  60% dependent with routes      |      Close"/>
+  </Button>
+ </Container>
+</Context>
+
+
