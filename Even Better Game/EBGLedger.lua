@@ -2,7 +2,7 @@ local function refresh()
  local id=Game.GetLocalPlayer()
  local p=Players[id]
  if not p then Controls.Panel:SetHide(true) return end
- local winner=Game.GetProperty("EBGWinner")
+ local winner=Game.GetProperty("EBG2Winner")
  local title="Economic Victory"
  if winner~=nil then
   title=winner==id and "Economic Victory  •  You prevail" or "Economic Victory  •  Player "..winner
@@ -17,7 +17,22 @@ end)
 Controls.Close:RegisterCallback(Mouse.eLClick,function() Controls.Panel:SetHide(true) end)
 Events.LocalPlayerTurnBegin.Add(function()
  refresh()
- if Game.GetProperty("EBGWinTurn")==Game.GetCurrentGameTurn() then Controls.Panel:SetHide(false) end
+ local notices={}
+ for _,id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+  local p=Players[id]
+  if p:GetProperty("EBGReady")==1 and p:GetProperty("EBGHold")==0 then
+   local viewer=Players[Game.GetLocalPlayer()]
+   local known=id==Game.GetLocalPlayer() or (viewer and viewer:GetDiplomacy():HasMet(id))
+   local name=known and Locale.Lookup(PlayerConfigurations[id]:GetCivilizationDescription()) or "An unmet civilization"
+   table.insert(notices,name.." can win in "..p:GetProperty("EBGTarget").." turns.")
+  end
+ end
+ if #notices>0 then
+  Controls.Title:SetText("Economic victory imminent")
+  Controls.Summary:SetText(table.concat(notices,"[NEWLINE]").."[NEWLINE]Break a requirement to reset the countdown.")
+  Controls.Panel:SetHide(false)
+ end
+ if Game.GetProperty("EBG2WinTurn")==Game.GetCurrentGameTurn() then Controls.Panel:SetHide(false) end
 end)
 local function record(label,id)
  print("[EBG Network]",Game.GetCurrentGameTurn(),label,id)

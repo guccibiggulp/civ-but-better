@@ -454,8 +454,22 @@ local function ebgRow(row,x,goal)
   if x.majority then gold="[COLOR_Green]"..gold.."[ENDCOLOR]" end
   local partners=x.n and (x.n.." / "..goal) or "Pending"
   if goal>0 and x.n and x.n>=goal then partners="[COLOR_Green]"..partners.."[ENDCOLOR]" end
-  detail="[ICON_Gold] World gold   "..gold.."[NEWLINE]Trade partners   "..(x.links or "Pending").."[NEWLINE]Dependent   "..partners
-  tip="Own over half the world's gold. Only dependent civilizations with an active trade route count."
+  local p=Players[x.id]
+  local function stat(name) return p:GetProperty("EBG"..name) or 0 end
+  local income=string.format("%.1f%%",stat("Output"))
+  if stat("Output")>=30 then income="[COLOR_Green]"..income.."[ENDCOLOR]" end
+  detail="[ICON_Gold] Reserves   "..gold.."[NEWLINE]Gross income   "..income.."[NEWLINE]Dependent   "..partners.."[NEWLINE]Dominance   "..stat("Hold").." / "..stat("Target")
+  tip="Industrial era: "..(stat("Industry")==1 and "yes" or "no").."   Contacts: "..stat("Met").." / "..(#PlayerManager.GetAliveMajorIDs()-1)
+  tip=tip.."[NEWLINE]Banks: "..stat("Banks").." / 3   Stock Exchanges: "..stat("Stocks").." / 1"
+  tip=tip.."[NEWLINE]Trade partners: "..stat("Partners").."   Required streak: "..stat("Duration").." turns"
+  if x.id==Game.GetLocalPlayer() then
+   for _,id in ipairs(PlayerManager.GetAliveMajorIDs()) do
+    local key="EBGPair"..id
+    if x.turn and p:GetProperty(key.."Turn")==x.turn then
+     tip=tip.."[NEWLINE]"..Locale.Lookup(PlayerConfigurations[id]:GetCivilizationDescription()).."  "..p:GetProperty(key.."Type").."  "..p:GetProperty(key).."/"..stat("Duration")
+    end
+   end
+  end
   if x.n then tip=tip.."[NEWLINE]Updated on turn "..x.turn.."."
   else tip=tip.."[NEWLINE]Waiting for a turn update." end
  end
@@ -482,18 +496,19 @@ function ViewGeneric(kind)
   local known=me==id or not viewer or viewer:GetDiplomacy():HasMet(id)
   table.insert(rows,{id=id,known=known,gold=gold,turn=p:GetProperty("EBGReportTurn"),n=p:GetProperty("EBGDependent"),links=p:GetProperty("EBGPartners")})
  end
- local advice="Hold more than half of all gold. Keep active routes to the 60% of rivals who depend on your gold or resources."
- if goal>0 then advice="Hold over 50% of world gold. Sustain "..goal.." of "..(#ids-1).." rivals (60%) with gold or resources through active trade routes." end
+ local advice="Hold 40% of reserves and 30% of income. Sustain "..goal.." of "..(#ids-1).." rivals through trade (60%). Hover for requirements."
  PopulateGenericHeader(RealizeGenericStackSize,"Economic Victory",nil,advice,ICON_GENERIC)
  g_activeheader.HeaderIcon:SetTexture(0,0,"EBGHeaderShip.dds")
  for _,x in ipairs(rows) do
   x.share=100*x.gold/math.max(1,total)
   if x.turn then x.share=Players[x.id]:GetProperty("EBGGoldShare") or x.share end
-  x.majority=x.share>50
+  x.majority=x.share>=40
+  x.hold=Players[x.id]:GetProperty("EBGHold") or 0
  end
  table.sort(rows,function(a,b)
   if a.known~=b.known then return a.known end
   if a.known then
+   if a.known and a.hold~=b.hold then return a.hold>b.hold end
    if (a.n or -1)~=(b.n or -1) then return (a.n or -1)>(b.n or -1) end
    if a.share~=b.share then return a.share>b.share end
   end

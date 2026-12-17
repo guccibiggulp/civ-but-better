@@ -26,11 +26,13 @@ SELECT ModifierId,'Amount',substr(ModifierId,12+length(CAST(ChronologyIndex AS T
 -- Only the gameplay script decides the winner. Keep generic automatic checks false.
 INSERT INTO Types(Type,Kind) VALUES('VICTORY_EBG_ECONOMIC','KIND_VICTORY');
 INSERT INTO RequirementSets VALUES('EBG_MANUAL','REQUIREMENTSET_TEST_ALL');
-INSERT INTO Requirements(RequirementId,RequirementType,Inverse) VALUES
-('EBG_HAS','REQUIREMENT_PLAYER_HAS_TECHNOLOGY',0),('EBG_HAS_NOT','REQUIREMENT_PLAYER_HAS_TECHNOLOGY',1);
+-- A team-level game condition cannot be satisfied during normal play.
+-- Only the synchronized gameplay countdown calls SetWinningTeam.
+INSERT INTO Requirements(RequirementId,RequirementType) VALUES
+('EBG_SCRIPT_ONLY','REQUIREMENT_GAME_TURN_ATLEAST');
 INSERT INTO RequirementArguments(RequirementId,Name,Value) VALUES
-('EBG_HAS','TechnologyType','TECH_MINING'),('EBG_HAS_NOT','TechnologyType','TECH_MINING');
-INSERT INTO RequirementSetRequirements VALUES('EBG_MANUAL','EBG_HAS'),('EBG_MANUAL','EBG_HAS_NOT');
+('EBG_SCRIPT_ONLY','MinGameTurn',10000000);
+INSERT INTO RequirementSetRequirements VALUES('EBG_MANUAL','EBG_SCRIPT_ONLY');
 INSERT INTO Victories(VictoryType,Name,Blurb,RequirementSetId,RequiresMultipleTeams)
 VALUES('VICTORY_EBG_ECONOMIC','Economic Victory','Your trade sustains the world.','EBG_MANUAL',1);
 -- One point per unique trading partner, up to 64 major slots.
