@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="90734fee-09ab-42de-9a22-303358a50e24" version="5">
-<Properties><Name>Even Better Game • 0.2.0</Name><Authors>Josh</Authors><Teaser>Trade, power and economic victory</Teaser><Description>Gathering Storm and BBG 7.5.0. Start a fresh game. Open the ship medallion to view your ledger.</Description><CompatibleVersions>2.0</CompatibleVersions><AffectsSavedGames>1</AffectsSavedGames></Properties>
+<Mod id="90734fee-09ab-42de-9a22-303358a50e24" version="6">
+<Properties><Name>Even Better Game • 0.2.1</Name><Authors>Josh</Authors><Teaser>Trade, power and economic victory</Teaser><Description>Gathering Storm and BBG 7.5.0. Start a fresh game. Open the ship medallion to view your ledger.</Description><CompatibleVersions>2.0</CompatibleVersions><AffectsSavedGames>1</AffectsSavedGames></Properties>
 <Dependencies><Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Gathering Storm"/><Mod id="cb84075d-5007-4207-b662-c35a5f7be260" title="Better Balanced Game 7.5.0"/></Dependencies>
 <ActionCriteria><Criteria id="EBGWithoutBBS"><ModInUse inverse="1">c88cba8b-8311-4d35-90c3-51a4a5d66542</ModInUse></Criteria></ActionCriteria><FrontEndActions><UpdateDatabase id="EBGMap"><File>Map.sql</File></UpdateDatabase></FrontEndActions><InGameActions><ReplaceUIScript id="EBGRankings"><Properties><LoadOrder>30000</LoadOrder><LuaContext>WorldRankings</LuaContext><LuaReplace>EBGRankings.lua</LuaReplace></Properties></ReplaceUIScript><UpdateDatabase id="EBGMapCompatibility"><Criteria>EBGWithoutBBS</Criteria><Properties><LoadOrder>11610</LoadOrder></Properties><File>MapCompatibility.sql</File></UpdateDatabase>
 <UpdateDatabase id="EBGRules"><Properties><LoadOrder>200000001</LoadOrder></Properties><File>Rules.sql</File></UpdateDatabase>
 <ImportFiles id="EBGArt"><File>EBGContinents.lua</File><File>DiplomacyDealView_EBG.lua</File><File>EBGLedger.lua</File><File>EBGShip.dds</File><File>EBGHeaderShip.dds</File><File>EBGPort.dds</File></ImportFiles>
-<AddGameplayScripts id="EBGEconomy"><File>Economy.lua</File></AddGameplayScripts>
+<AddGameplayScripts id="EBGEconomy"><File>Economy.lua</File><File>Military.lua</File></AddGameplayScripts>
 <AddUserInterfaces id="EBGHud"><Properties><Context>InGame</Context></Properties><File>EBGLedger.xml</File></AddUserInterfaces>
 </InGameActions>
-<Files><File>EBGRankings.lua</File><File>MapCompatibility.sql</File><File>Map.sql</File><File>EBGContinents.lua</File><File>Rules.sql</File><File>Economy.lua</File><File>DiplomacyDealView_EBG.lua</File><File>EBGLedger.lua</File><File>EBGLedger.xml</File><File>EBGShip.dds</File><File>EBGHeaderShip.dds</File><File>EBGPort.dds</File></Files></Mod>
-
-
-
-
+<Files><File>EBGRankings.lua</File><File>MapCompatibility.sql</File><File>Map.sql</File><File>EBGContinents.lua</File><File>Rules.sql</File><File>Economy.lua</File><File>Military.lua</File><File>DiplomacyDealView_EBG.lua</File><File>EBGLedger.lua</File><File>EBGLedger.xml</File><File>EBGShip.dds</File><File>EBGHeaderShip.dds</File><File>EBGPort.dds</File></Files></Mod>

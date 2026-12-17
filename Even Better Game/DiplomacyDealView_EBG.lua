@@ -13,10 +13,12 @@ local function allowed()
 end
 local gold,resources,send=PopulateAvailableGold,PopulateAvailableResources,OnProposeOrAcceptDeal
 function PopulateAvailableGold(...)
- if allowed() then return gold(...) end
+ if not allowed() then return 0 end
+ return gold(...)
 end
 function PopulateAvailableResources(...)
- if allowed() then return resources(...) end
+ if not allowed() then return 0 end
+ return resources(...)
 end
 function OnProposeOrAcceptDeal(...)
  if not allowed() and g_LocalPlayer and g_OtherPlayer then

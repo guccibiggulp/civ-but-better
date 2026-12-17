@@ -3,7 +3,7 @@ CREATE TEMP TABLE EBG_Army AS SELECT UnitType,PrereqTech FROM Units
  WHERE (Combat>0 OR RangedCombat>0 OR Bombard>0 OR FormationClass='FORMATION_CLASS_SUPPORT')
  AND Cost>0 AND CanTrain=1 AND UnitType NOT LIKE 'UNIT_HERO_%';
 UPDATE Technologies SET Cost=Cost*2 WHERE TechnologyType IN (SELECT PrereqTech FROM EBG_Army);
-UPDATE Units SET Cost=CAST((Cost+1)/2 AS INTEGER) WHERE UnitType IN (SELECT UnitType FROM EBG_Army);
+-- Military.lua awards scaled production without changing unit costs.
 DROP TABLE EBG_Army;
 
 DELETE FROM Resource_ValidTerrains WHERE ResourceType='RESOURCE_OIL';

@@ -1,8 +1,8 @@
-# Even Better Game 0.2.0 • Local test build
+# Even Better Game 0.2.1 • Local test build
 
 For Civilization VI on Windows with Rise and Fall and Gathering Storm. This package includes unmodified Better Balanced Game 7.5.0 from https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedGame with its MIT license. EBG is a separate dependent mod. Keep both versions the same on every machine.
 
-Version 0.2.0 runs after BBG_LoadLast and fixes missing wonder references and the Norway start bias table when playing without Better Balanced Maps. Replace the older Even Better Game folder before starting Civ VI.
+Version 0.2.1 runs after BBG_LoadLast and fixes missing wonder references and the Norway start bias table when playing without Better Balanced Maps. Replace the older Even Better Game folder before starting Civ VI.
 
 World Rankings → Economic Victory now displays per-civilization gold share, trade partners and dependency progress. The first report is generated at the start of a turn. EBG includes the BBG 7.5.0 rankings integration with the upstream MIT notice.
 
@@ -43,7 +43,7 @@ Each living major civilization counts, human or AI. City-states and eliminated p
 - Standard diplomacy screens restrict gold and goods. AI-only deals, other UI mods, and existing agreements can bypass that restriction.
 - Strategic extraction and storage use 1.25 raised to the number of eras after Ancient. Extra extraction carries fractions. Capacity scales at era transitions using the iron limit as a common baseline. Buildings added mid-era are accounted for at the next transition. Luxury and bonus resources retain their native non-stockpile behavior.
 - EBG Continents relocates oil outside flat desert or jungle with at least two adjacent jungle tiles. Deposits without a valid replacement are dropped. Other generated maps use terrain rules only. Selected minerals, crops and animals have revised habitats. Other resources retain native/BBG habitats. Map mods and hand-placed resources may override these rules.
-- Trainable combat and support units cost half production, rounded up, before existing bonuses. Purchase and upgrade costs derived from production may change too. Direct prerequisite technologies cost twice as much, including shared civilian unlocks. Civics are unchanged.
+- Combat and support units gain 1% bonus per point of city production, capped at +100%. For example, 20 production adds 4, 50 adds 25 and 100 adds 100. Each global turn awards extra progress to the current build. Fractions carry over by unit type. The queue estimate may exclude this extra progress. Normal bonuses and BBG unit costs stay in place. Direct prerequisite technologies cost twice as much, including shared civilian unlocks. Civics are unchanged.
 
 ## Network test
 
