@@ -92,10 +92,13 @@ local function dependencies(a,b,turn)
     local need=b.short[item:GetValueType()]
     if need then
      local life=item:GetDuration()
-     if life<=0 then life=floor(item:GetAmount()/max(need.need,need.due/4)) elseif item:GetAmount()*4<need.due then life=0 end
-     local tag=key..need.id
-     local expires=item:GetEnactedTurn()+life-1
-     if expires>=turn and expires>(b.p:GetProperty(tag) or -1) then b.p:SetProperty(tag,expires) end
+     if life>0 then
+      if item:GetEnactedTurn()+life>turn and item:GetAmount()*4>=need.due then supplied="Resource" end
+     else
+      local tag=key..need.id
+      local expires=item:GetEnactedTurn()+floor(item:GetAmount()/max(need.need,need.due/4))-1
+      if expires>=turn and expires>(b.p:GetProperty(tag) or -1) then b.p:SetProperty(tag,expires) end
+     end
     end
    end
   end
@@ -206,6 +209,3 @@ local function run()
 end
 GameEvents.OnGameTurnStarted.Add(run)
 print("[EBG] Economy loaded")
-
-
-
